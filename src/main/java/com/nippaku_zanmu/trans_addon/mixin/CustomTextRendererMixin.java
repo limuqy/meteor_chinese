@@ -1,16 +1,22 @@
 package com.nippaku_zanmu.trans_addon.mixin;
 
+import com.nippaku_zanmu.trans_addon.dynamic.DV;
 import com.nippaku_zanmu.trans_addon.font_fix.FontFix;
-import meteordevelopment.meteorclient.renderer.*;
+import com.nippaku_zanmu.trans_addon.util.MeshRendererUtil;
+import meteordevelopment.meteorclient.renderer.MeshBuilder;
+import meteordevelopment.meteorclient.renderer.MeshRenderer;
+import meteordevelopment.meteorclient.renderer.MeteorRenderPipelines;
 import meteordevelopment.meteorclient.renderer.text.CustomTextRenderer;
-import meteordevelopment.meteorclient.renderer.text.Font;
 import meteordevelopment.meteorclient.renderer.text.FontFace;
 import meteordevelopment.meteorclient.renderer.text.TextRenderer;
 import meteordevelopment.meteorclient.utils.Utils;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import net.minecraft.client.MinecraftClient;
 import org.lwjgl.BufferUtils;
-import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -144,11 +150,11 @@ public abstract class CustomTextRendererMixin implements TextRenderer {
         if (!scaleOnly) {
             mesh.end();
 
-            MeshRenderer.begin()
+            MeshRenderer meshRenderer = MeshRenderer.begin()
                 .attachments(MinecraftClient.getInstance().getFramebuffer())
                 .pipeline(MeteorRenderPipelines.UI_TEXT)
-                .mesh(mesh)
-                .setupCallback(pass -> pass.bindSampler("u_Texture", font_fix.texture.getGlTexture()))
+                .mesh(mesh);
+            DV.of(MeshRendererUtil.class).sampler(meshRenderer, "u_Texture", font_fix.texture.getGlTextureView())
                 .end();
         }
 

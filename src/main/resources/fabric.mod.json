@@ -11,7 +11,7 @@
   "contact": {
     "repo": "https://github.com/xingke0/meteor_chinese"
   },
-  "icon": "assets/template/icon.png",
+  "icon": "asset/meteor-translation-addon/icon.png",
   "environment": "client",
   "entrypoints": {
     "meteor": [
@@ -25,8 +25,8 @@
     "meteor-client:color": "231,25,25"
   },
   "depends": {
-    "java": ">=17",
-    "minecraft": [">=1.21"],
+    "java": ">=21",
+    "minecraft": ["${mc_version}"],
     "meteor-client": "*"
   }
 }
